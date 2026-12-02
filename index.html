@@ -228,7 +228,16 @@ footer{padding:1.5rem 2.5rem;border-top:1px solid rgba(93,236,245,.07);display:f
 ::-webkit-scrollbar-thumb{background:var(--mc-diamond);box-shadow:var(--glow-diamond);}
 .particle{position:fixed;pointer-events:none;z-index:3;width:6px;height:6px;animation:particleFly .8s forwards;}
 @keyframes particleFly{0%{opacity:1;transform:translate(0,0) scale(1);}100%{opacity:0;transform:translate(var(--px),var(--py)) scale(0);}}
+/* PLAYABLE HERO WORLD */
+#hero{padding-bottom:250px;}
+#heroWorld{position:absolute;left:0;right:0;bottom:0;width:100%;height:216px;z-index:3;display:block;image-rendering:pixelated;touch-action:manipulation;}
+/* 3D TILT CARDS */
+.bento-card.tilting{transition:transform .1s ease-out,border-color .3s,box-shadow .3s !important;box-shadow:0 18px 50px rgba(93,236,245,.16);}
+.card-glare{position:absolute;inset:0;pointer-events:none;z-index:4;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(93,236,245,.2),transparent 55%);opacity:0;transition:opacity .3s;mix-blend-mode:screen;}
+.bento-card:hover .card-glare{opacity:1;}
+@media (prefers-reduced-motion:reduce){.bento-card.tilting{transform:none !important;}}
 @media (max-width:900px){
+  .cert-card{grid-column:auto !important;}
   .hero-inner{grid-template-columns:1fr;}
   .mc-avatar-stage{display:none;}
   .about-grid{grid-template-columns:1fr;}
@@ -257,6 +266,7 @@ footer{padding:1.5rem 2.5rem;border-top:1px solid rgba(93,236,245,.07);display:f
     <li><a href="#education">Education</a></li>
     <li><a href="#certs">Certs</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li><a href="Devansh_Geria_Resume.pdf" target="_blank">Resume</a></li>
   </ul>
 </nav>
 
@@ -267,9 +277,10 @@ footer{padding:1.5rem 2.5rem;border-top:1px solid rgba(93,236,245,.07);display:f
       <div class="hero-badge"><span class="blink">█</span> AVAILABLE FOR OPPORTUNITIES</div>
       <h1 class="hero-title">Hello! I Am<span class="name-accent">Devansh Geria</span></h1>
       <div class="hero-role-wrap"><span class="prefix">A </span><span class="typewriter" id="typewriter">Full Stack Developer</span></div>
-      <p class="hero-desc">B.Tech CSE (AI) student with hands-on experience building and deploying full-stack web applications. Strong in React, Node.js, and cloud deployments — obsessed with integrating AI and automation into real-world systems that actually matter.</p>
+      <p class="hero-desc">Final-year B.Tech CSE (AI) student building AI-powered full-stack systems — in-browser computer vision, real-time ML pipelines and LLM assistants with tool calling, shipped end-to-end with React, Node.js, Python and Docker.</p>
       <div class="hero-ctas">
         <a href="#work" class="btn-primary">⚔ View Projects</a>
+        <a href="Devansh_Geria_Resume.pdf" target="_blank" class="btn-outline">📜 Resume</a>
         <a href="mailto:devanshgeria18@gmail.com" class="btn-outline">✉ Hire Me</a>
       </div>
     </div>
@@ -277,7 +288,7 @@ footer{padding:1.5rem 2.5rem;border-top:1px solid rgba(93,236,245,.07);display:f
       <div class="mc-avatar-stage">
         <div class="avatar-glow-orb"></div>
         <div class="xp-tag diamond" style="top:8px;left:-10px;--tf:3.5s;--td:0s;">◆ FULL STACK</div>
-        <div class="xp-tag gold" style="top:55px;right:-10px;--tf:4s;--td:.5s;">★ AI &amp; AUTOMATION</div>
+        <div class="xp-tag gold" style="top:55px;right:-10px;--tf:4s;--td:.5s;">★ AI / COMPUTER VISION</div>
         <div class="xp-tag emerald" style="bottom:90px;left:-10px;--tf:3.2s;--td:1s;">▲ CLOUD / DEVOPS</div>
         <div class="xp-tag red" style="bottom:40px;right:-10px;--tf:3.8s;--td:1.5s;">⚡ INDORE, IN</div>
         <div class="mc-character">
@@ -305,7 +316,7 @@ footer{padding:1.5rem 2.5rem;border-top:1px solid rgba(93,236,245,.07);display:f
       </div>
     </div>
   </div>
-  <div id="terrainHero" style="position:absolute;bottom:0;left:0;right:0;z-index:3;display:flex;align-items:flex-end;height:52px;overflow:hidden;"></div>
+  <canvas id="heroWorld" aria-label="Mini game: walk your character and mine blocks to collect skills. Arrow keys or A and D to move, Space to jump, click a block to mine it."></canvas>
 </section>
 
 <!-- ABOUT -->
@@ -315,10 +326,10 @@ footer{padding:1.5rem 2.5rem;border-top:1px solid rgba(93,236,245,.07);display:f
       <div>
         <p class="section-label">ABOUT ME</p>
         <h2 class="section-title">Building smart systems<br>from the ground up</h2>
-        <p style="font-size:.85rem;color:rgba(200,220,230,.62);line-height:1.95;margin-bottom:1.4rem;">I'm a second-year B.Tech CSE (AI) student at Shri Vaishnav Vidhyapeeth Vishwavidyalaya, Indore — in collaboration with IBM. I build and deploy full-stack web apps end-to-end: React UIs, Node.js + Express backends, MongoDB/MySQL databases, and cloud deployments on Render, Vercel, and Firebase.</p>
-        <p style="font-size:.85rem;color:rgba(200,220,230,.5);line-height:1.95;margin-bottom:2rem;">Particularly excited about the intersection of AI and automation — using n8n, Make, and LLM APIs to build smarter workflows and productivity tools. Off-screen: gaming, astrophysics rabbit holes, and everything tech.</p>
+        <p style="font-size:.85rem;color:rgba(200,220,230,.62);line-height:1.95;margin-bottom:1.4rem;">I'm a final-year B.Tech CSE (AI) student at Shri Vaishnav Vidhyapeeth Vishwavidyalaya, Indore — in collaboration with IBM. I build AI systems end-to-end: YOLOv8 models running in the browser with ONNX, real-time Flask + Redis pipelines, Node.js/Express and FastAPI backends on PostgreSQL and MongoDB, and React / Three.js frontends — deployed with Docker on Vercel and Render.</p>
+        <p style="font-size:.85rem;color:rgba(200,220,230,.5);line-height:1.95;margin-bottom:2rem;">Lately I'm deep into LLM engineering — Gemini and Groq assistants with tool calling, provider failover and BM25 retrieval (RAG). Off-screen: gaming, astrophysics rabbit holes, and everything tech.</p>
         <div class="stat-cards">
-          <div class="stat-card reveal"><span class="stat-num">2+</span><span class="stat-label">Full-Stack Projects Shipped</span><span class="stat-icon">⚙️</span></div>
+          <div class="stat-card reveal"><span class="stat-num">5+</span><span class="stat-label">Projects Built &amp; Deployed</span><span class="stat-icon">⚙️</span></div>
           <div class="stat-card gold reveal rd1"><span class="stat-num">6+</span><span class="stat-label">Core Technologies Mastered</span><span class="stat-icon">🔧</span></div>
           <div class="stat-card emerald reveal rd2"><span class="stat-num">3</span><span class="stat-label">IBM Certifications Earned</span><span class="stat-icon">🏆</span></div>
           <div class="stat-card red reveal rd3"><span class="stat-num">2023</span><span class="stat-label">Started Coding Journey</span><span class="stat-icon">🚀</span></div>
@@ -334,18 +345,18 @@ footer{padding:1.5rem 2.5rem;border-top:1px solid rgba(93,236,245,.07);display:f
           <div class="inv-slot"><span class="slot-icon">🍃</span><span class="slot-name">MongoDB</span><span class="slot-count">82</span></div>
           <div class="inv-slot"><span class="slot-icon">🐬</span><span class="slot-name">MySQL</span><span class="slot-count">75</span></div>
           <div class="inv-slot"><span class="slot-icon">🐳</span><span class="slot-name">Docker</span><span class="slot-count">70</span></div>
-          <div class="inv-slot"><span class="slot-icon">☸️</span><span class="slot-name">Kubernetes</span><span class="slot-count">60</span></div>
-          <div class="inv-slot"><span class="slot-icon">🔥</span><span class="slot-name">Firebase</span><span class="slot-count">78</span></div>
+          <div class="inv-slot"><span class="slot-icon">👁️</span><span class="slot-name">YOLOv8 / CV</span><span class="slot-count">78</span></div>
+          <div class="inv-slot"><span class="slot-icon">⚡</span><span class="slot-name">FastAPI / Flask</span><span class="slot-count">82</span></div>
           <div class="inv-slot"><span class="slot-icon">🟦</span><span class="slot-name">Tailwind</span><span class="slot-count">90</span></div>
-          <div class="inv-slot"><span class="slot-icon">🤖</span><span class="slot-name">n8n / AI</span><span class="slot-count">72</span></div>
-          <div class="inv-slot"><span class="slot-icon">🐍</span><span class="slot-name">Python</span><span class="slot-count">68</span></div>
+          <div class="inv-slot"><span class="slot-icon">🤖</span><span class="slot-name">LLM APIs</span><span class="slot-count">80</span></div>
+          <div class="inv-slot"><span class="slot-icon">🐍</span><span class="slot-name">Python</span><span class="slot-count">88</span></div>
         </div>
         <div style="margin-top:1.8rem;display:flex;flex-direction:column;gap:.75rem;">
           <p class="inventory-title" style="margin-bottom:0;">SKILL LEVELS — XP EARNED</p>
           <div><div class="xp-bar-header"><span class="xp-bar-name">FRONTEND DEV</span><span class="xp-bar-level">LVL 38</span></div><div class="xp-bar-track"><div class="xp-bar-fill xp-diamond" style="--xp-width:92%;--xp-delay:.2s;"></div></div></div>
           <div><div class="xp-bar-header"><span class="xp-bar-name">BACKEND / API</span><span class="xp-bar-level">LVL 32</span></div><div class="xp-bar-track"><div class="xp-bar-fill xp-emerald" style="--xp-width:82%;--xp-delay:.4s;"></div></div></div>
           <div><div class="xp-bar-header"><span class="xp-bar-name">DEVOPS / CLOUD</span><span class="xp-bar-level">LVL 26</span></div><div class="xp-bar-track"><div class="xp-bar-fill xp-gold" style="--xp-width:68%;--xp-delay:.6s;"></div></div></div>
-          <div><div class="xp-bar-header"><span class="xp-bar-name">AI / AUTOMATION</span><span class="xp-bar-level">LVL 22</span></div><div class="xp-bar-track"><div class="xp-bar-fill xp-red" style="--xp-width:60%;--xp-delay:.8s;"></div></div></div>
+          <div><div class="xp-bar-header"><span class="xp-bar-name">AI / ML / CV</span><span class="xp-bar-level">LVL 34</span></div><div class="xp-bar-track"><div class="xp-bar-fill xp-red" style="--xp-width:84%;--xp-delay:.8s;"></div></div></div>
           <div><div class="xp-bar-header"><span class="xp-bar-name">C / C++ / OOP</span><span class="xp-bar-level">LVL 20</span></div><div class="xp-bar-track"><div class="xp-bar-fill xp-lapis" style="--xp-width:55%;--xp-delay:1s;"></div></div></div>
         </div>
       </div>
@@ -358,11 +369,82 @@ footer{padding:1.5rem 2.5rem;border-top:1px solid rgba(93,236,245,.07);display:f
   <div class="container" style="margin-bottom:2rem;">
     <p class="section-label">PROJECTS</p>
     <h2 class="section-title">Things I've built &amp; deployed</h2>
-    <p class="section-subtitle">Real production applications — live, functional, and accessible to the public.</p>
+    <p class="section-subtitle">Computer vision, real-time systems, data science and full-stack apps — with a clear note on what I built myself.</p>
   </div>
   <div class="bento-grid">
-    <!-- Aegis -->
+    <!-- HRT AI Inspection System -->
     <div class="bento-card span-7 reveal">
+      <div class="card-img-wrap">
+        <div class="card-img-mock proj-3">
+          <svg class="card-deco-svg" width="56" height="56" viewBox="0 0 56 56">
+            <rect x="0" y="0" width="56" height="56" fill="none" stroke="#5decf5" stroke-width="4" opacity=".55"/>
+            <rect x="10" y="22" width="8" height="4" fill="#ff3333" opacity=".8"/>
+            <rect x="18" y="26" width="8" height="4" fill="#ff3333" opacity=".8"/>
+            <rect x="26" y="22" width="8" height="4" fill="#ff3333" opacity=".8"/>
+            <rect x="34" y="30" width="8" height="4" fill="#ff3333" opacity=".8"/>
+            <rect x="6" y="16" width="40" height="22" fill="none" stroke="#17dd62" stroke-width="2" opacity=".7"/>
+          </svg>
+        </div>
+      </div>
+      <div class="card-body">
+        <span class="card-tag diamond">COMPUTER VISION · TEAM OF 4</span>
+        <h3 class="card-title">HRT AI Inspection System</h3>
+        <p class="card-desc">AI defect detection for underwater ROV surveys of hydroelectric Head Race Tunnels — finds, sizes and locates concrete cracks without draining the tunnel. My part: YOLOv8n-seg running in the browser via ONNX Runtime Web (uploaded video + live webcam), a MobileNetV3 crack-verification stage with an engineer review queue, the Three.js 3D inspection viewer, Node.js/Express APIs with PDF/CSV reports, and "Ask HRT", a Gemini assistant with tools and Groq failover.</p>
+        <div class="card-tech">
+          <span class="tech-pill">YOLOv8</span><span class="tech-pill">ONNX Runtime Web</span><span class="tech-pill">FastAPI</span><span class="tech-pill">Three.js</span><span class="tech-pill">Node.js</span><span class="tech-pill">PostgreSQL</span><span class="tech-pill">Gemini / Groq</span>
+        </div>
+        <a href="https://hrt-ai-inspection-system.vercel.app/" target="_blank" class="card-link">Live Demo</a>
+        <a href="https://github.com/shshshagun/hrt-ai-inspection-system" target="_blank" class="card-link github">GitHub</a>
+      </div>
+    </div>
+    <!-- GLOFWatch -->
+    <div class="bento-card span-5 reveal rd1">
+      <div class="card-img-wrap">
+        <div class="card-img-mock proj-1">
+          <svg class="card-deco-svg" width="56" height="48" viewBox="0 0 56 48">
+            <rect x="20" y="0" width="16" height="8" fill="#ffffff" opacity=".6"/>
+            <rect x="12" y="8" width="32" height="8" fill="#9fb4c8" opacity=".6"/>
+            <rect x="4" y="16" width="48" height="10" fill="#7d7d7d" opacity=".55"/>
+            <rect x="0" y="30" width="56" height="6" fill="#1d5bc7" opacity=".7"/>
+            <rect x="0" y="40" width="56" height="6" fill="#5decf5" opacity=".5"/>
+          </svg>
+        </div>
+      </div>
+      <div class="card-body">
+        <span class="card-tag red">REAL-TIME ML · MINOR PROJECT</span>
+        <h3 class="card-title">GLOFWatch — Flood Early Warning</h3>
+        <p class="card-desc">Prototype early-warning system for 12 glacial lakes in the Indian Himalayas, co-built with a teammate. I built the Flask telemetry API (500+ readings/min), live updates over SSE + Redis pub/sub, Celery alerts, PWA Web Push and Twilio SMS, an EN/HI/NE language switcher, the GLOF-Bot Gemini chatbot and the Render deployment with CI.</p>
+        <div class="card-tech">
+          <span class="tech-pill">Flask</span><span class="tech-pill">XGBoost</span><span class="tech-pill">Redis</span><span class="tech-pill">Celery</span><span class="tech-pill">React</span><span class="tech-pill">Docker</span>
+        </div>
+        <a href="https://glof-frontend.onrender.com/" target="_blank" class="card-link">Demo</a>
+        <a href="https://github.com/Devansh1623/GLOF-Early-Warning-System" target="_blank" class="card-link github">GitHub</a>
+      </div>
+    </div>
+    <!-- PulseRetain -->
+    <div class="bento-card span-4 reveal">
+      <div class="card-img-wrap">
+        <div class="card-img-mock proj-4">
+          <svg class="card-deco-svg" width="48" height="40" viewBox="0 0 48 40">
+            <rect x="0" y="28" width="8" height="12" fill="#ffd700" opacity=".6"/>
+            <rect x="12" y="18" width="8" height="22" fill="#ffd700" opacity=".6"/>
+            <rect x="24" y="22" width="8" height="18" fill="#ffd700" opacity=".6"/>
+            <rect x="36" y="6" width="8" height="34" fill="#17dd62" opacity=".6"/>
+          </svg>
+        </div>
+      </div>
+      <div class="card-body">
+        <span class="card-tag gold">DATA SCIENCE</span>
+        <h3 class="card-title">PulseRetain — Churn Analytics</h3>
+        <p class="card-desc">SaaS churn prediction built solo: a Pandas ETL pipeline into a SQLite warehouse, Logistic Regression / Random Forest / Gradient Boosting / TensorFlow Wide &amp; Deep compared on ROC-AUC and F1, and a Streamlit dashboard with cohort heatmaps and a high-risk watchlist.</p>
+        <div class="card-tech">
+          <span class="tech-pill">Pandas</span><span class="tech-pill">scikit-learn</span><span class="tech-pill">TensorFlow</span><span class="tech-pill">SQL</span><span class="tech-pill">Streamlit</span>
+        </div>
+        <a href="https://github.com/Devansh1623/PulseRetain" target="_blank" class="card-link github">GitHub</a>
+      </div>
+    </div>
+    <!-- Aegis -->
+    <div class="bento-card span-4 reveal rd1">
       <div class="card-img-wrap">
         <div class="card-img-mock proj-1">
           <svg class="card-deco-svg" width="48" height="60" viewBox="0 0 48 60">
@@ -370,27 +452,23 @@ footer{padding:1.5rem 2.5rem;border-top:1px solid rgba(93,236,245,.07);display:f
             <rect x="12" y="6" width="10" height="10" fill="#111" opacity=".8"/>
             <rect x="26" y="6" width="10" height="10" fill="#111" opacity=".8"/>
             <rect x="18" y="20" width="12" height="6" fill="#111" opacity=".8"/>
-            <rect x="14" y="22" width="6" height="6" fill="#111" opacity=".8"/>
-            <rect x="28" y="22" width="6" height="6" fill="#111" opacity=".8"/>
             <rect x="14" y="32" width="20" height="20" fill="#4caf50" opacity=".5"/>
-            <rect x="8" y="36" width="14" height="24" fill="#4caf50" opacity=".4"/>
-            <rect x="26" y="36" width="14" height="24" fill="#4caf50" opacity=".4"/>
           </svg>
         </div>
       </div>
       <div class="card-body">
         <span class="card-tag red">CYBERSECURITY</span>
-        <h3 class="card-title">Aegis — Cybersecurity Breach Detector</h3>
-        <p class="card-desc">Full-stack security dashboard with email breach checking, malicious URL scanning, IP intelligence lookup, and OWASP vulnerability scanning — unified in one platform with JWT auth and modular API-driven architecture.</p>
+        <h3 class="card-title">Aegis — Breach Detector</h3>
+        <p class="card-desc">Full-stack security dashboard: email breach checks, malicious URL scanning, IP intelligence and OWASP vulnerability scanning in one platform, with JWT auth and a modular API design.</p>
         <div class="card-tech">
-          <span class="tech-pill">React</span><span class="tech-pill">Node.js</span><span class="tech-pill">Express</span><span class="tech-pill">MongoDB</span><span class="tech-pill">REST APIs</span><span class="tech-pill">JWT</span>
+          <span class="tech-pill">React</span><span class="tech-pill">Node.js</span><span class="tech-pill">Express</span><span class="tech-pill">MongoDB</span><span class="tech-pill">JWT</span>
         </div>
         <a href="https://breach-detector.onrender.com/" target="_blank" class="card-link">Live Demo</a>
         <a href="https://github.com/Devansh1623" target="_blank" class="card-link github">GitHub</a>
       </div>
     </div>
     <!-- GenZ Quiz -->
-    <div class="bento-card span-5 reveal rd1">
+    <div class="bento-card span-4 reveal rd2">
       <div class="card-img-wrap">
         <div class="card-img-mock proj-2">
           <svg class="card-deco-svg" width="40" height="40" viewBox="0 0 40 40">
@@ -406,57 +484,12 @@ footer{padding:1.5rem 2.5rem;border-top:1px solid rgba(93,236,245,.07);display:f
       <div class="card-body">
         <span class="card-tag emerald">FRONTEND APP</span>
         <h3 class="card-title">GenZ Quiz Trivia</h3>
-        <p class="card-desc">Responsive SPA quiz app in React — dynamic question rendering, client-side state management for scoring, clean component-based architecture. Deployed on Vercel.</p>
+        <p class="card-desc">Responsive React quiz SPA with dynamic question rendering, client-side scoring and a clean component architecture. Deployed on Vercel.</p>
         <div class="card-tech">
-          <span class="tech-pill">React</span><span class="tech-pill">JavaScript</span><span class="tech-pill">HTML5</span><span class="tech-pill">CSS3</span><span class="tech-pill">Vercel</span>
+          <span class="tech-pill">React</span><span class="tech-pill">JavaScript</span><span class="tech-pill">CSS3</span><span class="tech-pill">Vercel</span>
         </div>
         <a href="https://gen-z-quiz-react-app.vercel.app/" target="_blank" class="card-link">Live Demo</a>
         <a href="https://github.com/Devansh1623" target="_blank" class="card-link github">GitHub</a>
-      </div>
-    </div>
-    <!-- AI Automation (planned) -->
-    <div class="bento-card span-6 reveal rd1" style="border-color:rgba(255,215,0,.12);">
-      <div class="card-img-wrap tall">
-        <div class="card-img-mock proj-3">
-          <svg style="position:absolute;bottom:12px;right:12px;opacity:.2;image-rendering:pixelated;" width="40" height="40" viewBox="0 0 40 40">
-            <rect x="0" y="0" width="40" height="40" fill="#5decf5"/>
-            <rect x="4" y="4" width="8" height="8" fill="rgba(255,255,255,.4)"/>
-            <rect x="16" y="4" width="8" height="8" fill="rgba(0,0,0,.15)"/>
-            <rect x="28" y="4" width="8" height="8" fill="rgba(255,255,255,.4)"/>
-            <rect x="4" y="16" width="8" height="8" fill="rgba(0,0,0,.15)"/>
-            <rect x="16" y="16" width="8" height="8" fill="rgba(255,255,255,.3)"/>
-            <rect x="4" y="28" width="8" height="8" fill="rgba(255,255,255,.4)"/>
-            <rect x="28" y="28" width="8" height="8" fill="rgba(255,255,255,.4)"/>
-          </svg>
-        </div>
-      </div>
-      <div class="card-body">
-        <span class="card-tag diamond">AI INTEGRATION</span>
-        <h3 class="card-title">AI Workflow<br>Automation Tool</h3>
-        <p class="card-desc">Upcoming: AI-powered automation workflows using n8n, Make, and OpenAI APIs to eliminate repetitive dev tasks and build smart productivity pipelines.</p>
-        <div class="card-tech"><span class="tech-pill">n8n</span><span class="tech-pill">Make</span><span class="tech-pill">OpenAI API</span><span class="tech-pill">Node.js</span></div>
-        <span style="font-family:var(--font-pixel);font-size:.32rem;color:rgba(93,236,245,.4);letter-spacing:2px;">⬡ IN PROGRESS...</span>
-      </div>
-    </div>
-    <!-- Finance Dashboard (planned) -->
-    <div class="bento-card span-6 reveal rd2" style="border-color:rgba(29,91,199,.15);">
-      <div class="card-img-wrap tall">
-        <div class="card-img-mock proj-4">
-          <svg style="position:absolute;bottom:12px;right:12px;opacity:.2;image-rendering:pixelated;" width="40" height="40" viewBox="0 0 40 40">
-            <rect x="0" y="0" width="40" height="40" fill="#ffd700"/>
-            <rect x="4" y="4" width="8" height="8" fill="rgba(255,255,255,.4)"/>
-            <rect x="28" y="4" width="8" height="8" fill="rgba(255,255,255,.4)"/>
-            <rect x="4" y="28" width="8" height="8" fill="rgba(255,255,255,.4)"/>
-            <rect x="28" y="28" width="8" height="8" fill="rgba(255,255,255,.4)"/>
-          </svg>
-        </div>
-      </div>
-      <div class="card-body">
-        <span class="card-tag lapis">MOBILE / WEB</span>
-        <h3 class="card-title">Finance Dashboard<br>(React Native)</h3>
-        <p class="card-desc">Planned: mobile-first personal finance tracker with real-time spending insights, budget visualization charts, and Supabase + Redis backend.</p>
-        <div class="card-tech"><span class="tech-pill">React Native</span><span class="tech-pill">Supabase</span><span class="tech-pill">Redis</span><span class="tech-pill">Docker</span></div>
-        <span style="font-family:var(--font-pixel);font-size:.32rem;color:rgba(255,215,0,.4);letter-spacing:2px;">⬡ PLANNED...</span>
       </div>
     </div>
   </div>
@@ -497,6 +530,15 @@ footer{padding:1.5rem 2.5rem;border-top:1px solid rgba(93,236,245,.07);display:f
       </div>
       <div class="edu-badge" style="color:var(--mc-gold);border:2px solid var(--mc-gold);box-shadow:var(--glow-gold);">78.2%</div>
     </div>
+    <div class="edu-card reveal rd3" style="border-color:rgba(93,236,245,.15);">
+      <div class="edu-block-icon">🐍</div>
+      <div>
+        <p class="edu-degree">Python Django Full-Stack Training</p>
+        <p class="edu-school">Universal Informatics, Indore</p>
+        <p class="edu-meta">Python, Django and full-stack web development · Sep – Dec 2025</p>
+      </div>
+      <div class="edu-badge" style="color:var(--mc-diamond);border:2px solid var(--mc-diamond);box-shadow:var(--glow-diamond);">DONE</div>
+    </div>
     <div class="edu-card reveal rd3" style="border-color:rgba(255,215,0,.15);">
       <div class="edu-block-icon">🔧</div>
       <div>
@@ -514,8 +556,13 @@ footer{padding:1.5rem 2.5rem;border-top:1px solid rgba(93,236,245,.07);display:f
   <div class="container">
     <p class="section-label">CERTIFICATIONS</p>
     <h2 class="section-title">Achievements Unlocked 🏆</h2>
-    <p class="section-subtitle">IBM-issued certifications and structured skill validations earned through coursework and workshops.</p>
+    <p class="section-subtitle">NPTEL (IIT Kanpur) and IBM certifications, plus structured training earned through coursework and workshops.</p>
     <div class="certs-grid">
+      <div class="cert-card reveal" style="border-color:rgba(255,215,0,.18);grid-column:span 2;">
+        <p class="cert-issuer" style="color:var(--mc-gold);text-shadow:var(--glow-gold);">NPTEL · IIT KANPUR · ELITE</p>
+        <p class="cert-name">Big Data Computing — Elite Certificate</p>
+        <p class="cert-date">AUG – OCT 2025</p>
+      </div>
       <div class="cert-card reveal">
         <p class="cert-issuer">IBM · COGNITIVE CLASS</p>
         <p class="cert-name">Serverless Computing using Cloud Functions — Developer I</p>
@@ -553,7 +600,7 @@ footer{padding:1.5rem 2.5rem;border-top:1px solid rgba(93,236,245,.07);display:f
     <p class="contact-subtitle reveal">I'm actively looking for internships, collaborative projects, or entry-level roles where I can bring my full-stack and AI skills to a driven team. Based in Indore, open to remote.</p>
     <div class="contact-cta reveal">
       <a href="mailto:devanshgeria18@gmail.com" class="btn-primary">✉ devanshgeria18@gmail.com</a>
-      <a href="https://devansh-s-portfolio.vercel.app/" target="_blank" class="btn-outline">🌐 Old Portfolio</a>
+      <a href="Devansh_Geria_Resume.pdf" target="_blank" class="btn-outline">📜 Download Resume</a>
     </div>
     <div class="contact-socials reveal">
       <a href="https://github.com/Devansh1623" target="_blank" class="social-btn">⬡ GitHub</a>
@@ -565,7 +612,7 @@ footer{padding:1.5rem 2.5rem;border-top:1px solid rgba(93,236,245,.07);display:f
 
 <!-- FOOTER -->
 <footer>
-  <span class="footer-copy">© 2025 Devansh Geria · Indore, MP, India</span>
+  <span class="footer-copy">© 2026 Devansh Geria · Indore, MP, India</span>
   <div class="footer-blocks">
     <div class="footer-mini-block" style="background:#5d9e3f;--fp:2s;--fd:0s;"></div>
     <div class="footer-mini-block" style="background:#8b6239;--fp:2.3s;--fd:.2s;"></div>
@@ -576,7 +623,7 @@ footer{padding:1.5rem 2.5rem;border-top:1px solid rgba(93,236,245,.07);display:f
     <div class="footer-mini-block" style="background:#1d5bc7;--fp:2.4s;--fd:1.2s;"></div>
     <div class="footer-mini-block" style="background:#7d7d7d;--fp:2.2s;--fd:1.4s;"></div>
   </div>
-  <span class="footer-copy" style="font-family:var(--font-pixel);font-size:.35rem;color:rgba(93,236,245,.35);">BUILT WITH ⬡ NEXT.JS</span>
+  <span class="footer-copy" style="font-family:var(--font-pixel);font-size:.35rem;color:rgba(93,236,245,.35);">BUILT WITH ⬡ HTML · CSS · JS</span>
 </footer>
 </div>
 
@@ -588,15 +635,213 @@ for(let i=0;i<130;i++){const s=document.createElement('div');s.className='star';
 const fbc=document.getElementById('floatingBlocks');
 const bc=['#5decf5','#17dd62','#ffd700','#ff3333','#1d5bc7','#5d9e3f','#8b6239','#7d7d7d'];
 for(let i=0;i<20;i++){const b=document.createElement('div');b.className='float-block';const sz=8+Math.floor(Math.random()*18);const col=bc[Math.floor(Math.random()*bc.length)];b.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}vw;color:${col};background:${col}18;border-color:${col};--fdur:${14+Math.random()*22}s;--fdel:${-Math.random()*18}s;`;fbc.appendChild(b);}
-(function(){const t=document.getElementById('terrainHero');if(!t)return;const hs=[28,32,36,40,44,48,36,40,44,36];for(let i=0;i<90;i++){const h=hs[Math.floor(Math.random()*hs.length)];const d=document.createElement('div');d.style.cssText=`flex:1;height:${h}px;background:linear-gradient(to bottom,#5d9e3f 0%,#5d9e3f 22%,#8b6239 22%);image-rendering:pixelated;flex-shrink:0;`;t.appendChild(d);}})();
-const roles=['Full Stack Developer','AI & Automation Builder','React Engineer','Backend Developer','Cloud Deployer','Problem Solver'];
+const roles=['Full Stack Developer','AI / ML Engineer','Computer Vision Builder','LLM App Developer','Backend Developer','Problem Solver'];
 let ri=0,ci=0,del=false;const tw=document.getElementById('typewriter');
 function typeStep(){const cur=roles[ri];if(!del){tw.textContent=cur.slice(0,ci+1);ci++;if(ci===cur.length){del=true;setTimeout(typeStep,1800);return;}setTimeout(typeStep,75+Math.random()*40);}else{tw.textContent=cur.slice(0,ci-1);ci--;if(ci===0){del=false;ri=(ri+1)%roles.length;setTimeout(typeStep,300);return;}setTimeout(typeStep,38);}}
 typeStep();
 const revEls=document.querySelectorAll('.reveal');
 const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.1});
 revEls.forEach(el=>obs.observe(el));
-document.addEventListener('click',e=>{const cols=['#5decf5','#17dd62','#ffd700','#ff3333','#1d5bc7'];for(let i=0;i<10;i++){const p=document.createElement('div');p.className='particle';const ang=(i/10)*Math.PI*2;const dist=28+Math.random()*42;const col=cols[Math.floor(Math.random()*cols.length)];p.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;background:${col};box-shadow:0 0 6px ${col};--px:${Math.cos(ang)*dist}px;--py:${Math.sin(ang)*dist}px;`;document.body.appendChild(p);setTimeout(()=>p.remove(),820);}});
+function burst(x,y,n){const cols=['#5decf5','#17dd62','#ffd700','#ff3333','#1d5bc7'];for(let i=0;i<n;i++){const p=document.createElement('div');p.className='particle';const ang=(i/n)*Math.PI*2;const dist=28+Math.random()*42;const col=cols[Math.floor(Math.random()*cols.length)];p.style.cssText=`left:${x}px;top:${y}px;background:${col};box-shadow:0 0 6px ${col};--px:${Math.cos(ang)*dist}px;--py:${Math.sin(ang)*dist}px;`;document.body.appendChild(p);setTimeout(()=>p.remove(),820);}}
+document.addEventListener('click',e=>{if(e.target.id!=='heroWorld')burst(e.clientX,e.clientY,10);});
+
+/* ===== PLAYABLE HERO: walk, jump, mine blocks, collect skills ===== */
+(function(){
+const cv=document.getElementById('heroWorld');if(!cv||!cv.getContext)return;
+const ctx=cv.getContext('2d');
+const T=24,ROWS=9,H=T*ROWS;
+const AIR=0,GRASS=1,DIRT=2,STONE=3,ORE=4,BED=5;
+const SKILLS=['Python','React','Node.js','YOLOv8','FastAPI','Three.js','Docker','PostgreSQL','MongoDB','LLM APIs','TypeScript','Redis'];
+const ORE_COL=['#5decf5','#ffd700','#17dd62','#ff3333','#6da4ff'];
+const touch=matchMedia('(hover:none)').matches;
+let W=0,COLS=0,dpr=1,grid=[],ores=new Map(),collected=new Set(),parts=[],floats=[],mining=null,hover=null;
+let active=false,visible=true,last=0,toast=null,firstOre=false;
+const P={x:0,y:0,w:14,h:38,vx:0,vy:0,face:-1,ground:false,walk:0,target:null};
+const keys={left:false,right:false,jump:false};
+
+function makeTex(fn){const c=document.createElement('canvas');c.width=c.height=T;const g=c.getContext('2d');fn(g);g.fillStyle='rgba(0,0,0,.28)';g.fillRect(0,T-2,T,2);g.fillRect(T-2,0,2,T);g.fillStyle='rgba(255,255,255,.07)';g.fillRect(0,0,T,1);return c;}
+function speckle(g,base,cols,n){g.fillStyle=base;g.fillRect(0,0,T,T);for(let i=0;i<n;i++){g.fillStyle=cols[i%cols.length];g.fillRect((Math.random()*8|0)*3,(Math.random()*8|0)*3,3,3);}}
+const TEX=[];
+TEX[DIRT]=makeTex(g=>speckle(g,'#8b6239',['#6b4620','#9c7148'],22));
+TEX[GRASS]=makeTex(g=>{speckle(g,'#8b6239',['#6b4620','#9c7148'],16);g.fillStyle='#5d9e3f';g.fillRect(0,0,T,6);g.fillStyle='#79c244';for(let x=0;x<T;x+=3)g.fillRect(x,0,3,3+(Math.random()*3|0)*3);});
+TEX[STONE]=makeTex(g=>speckle(g,'#6e6e6e',['#5a5a5a','#858585'],26));
+TEX[BED]=makeTex(g=>speckle(g,'#26262c',['#141418','#3c3c44'],30));
+const ORE_TEX=ORE_COL.map(col=>makeTex(g=>{speckle(g,'#6e6e6e',['#5a5a5a','#858585'],18);[[3,3],[13,5],[6,13],[15,15],[10,9]].forEach(([x,y])=>{g.fillStyle=col;g.fillRect(x,y,4,4);g.fillStyle='rgba(255,255,255,.6)';g.fillRect(x,y,1,1);});}));
+const TILE_COL={[GRASS]:'#5d9e3f',[DIRT]:'#8b6239',[STONE]:'#7d7d7d'};
+
+function gen(){
+  grid=[];ores.clear();let h=4;
+  for(let c=0;c<COLS;c++){
+    if(c>0&&Math.random()<.32)h=Math.max(3,Math.min(6,h+(Math.random()<.5?-1:1)));
+    const top=ROWS-h,col=[];
+    for(let r=0;r<ROWS;r++)col.push(r<top?AIR:r===ROWS-1?BED:r===top?GRASS:r<=top+1?DIRT:STONE);
+    grid.push(col);
+  }
+  const left=SKILLS.map((s,i)=>i).filter(i=>!collected.has(i));
+  for(const i of left){
+    for(let tries=0;tries<60;tries++){
+      const c=Math.random()*COLS|0,r=Math.random()*ROWS|0;
+      if(grid[c][r]===STONE||grid[c][r]===DIRT){grid[c][r]=ORE;ores.set(c+','+r,i);break;}
+    }
+  }
+}
+function spawn(){const c=Math.min(COLS-2,Math.max(1,Math.floor(COLS*.72)));P.x=c*T+(T-P.w)/2;let r=0;while(r<ROWS&&grid[c][r]===AIR)r++;P.y=r*T-P.h;P.vx=P.vy=0;P.target=null;}
+function resize(){
+  const w=cv.clientWidth;if(!w||w===W)return;
+  W=w;COLS=Math.ceil(W/T);dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  gen();spawn();
+}
+const solid=(c,r)=>c<0||c>=COLS||r>=ROWS?true:r<0?false:grid[c][r]!==AIR;
+function hit(x,y,w,h){const c0=Math.floor(x/T),c1=Math.floor((x+w-.01)/T),r0=Math.floor(y/T),r1=Math.floor((y+h-.01)/T);for(let c=c0;c<=c1;c++)for(let r=r0;r<=r1;r++)if(solid(c,r))return true;return false;}
+const minable=(c,r)=>c>=0&&c<COLS&&r>=0&&r<ROWS&&grid[c][r]!==AIR&&grid[c][r]!==BED;
+
+function startMine(c,r){
+  if(!minable(c,r))return;
+  mining={c,r,t:0,dur:(grid[c][r]===STONE||grid[c][r]===ORE)?.5:.32};
+  const cx=c*T+T/2;if(Math.abs(cx-(P.x+P.w/2))>T*3)P.target=cx;
+}
+function mineFront(){const pc=Math.floor((P.x+P.w/2)/T),c=pc+P.face,rb=Math.floor((P.y+P.h-1)/T);if(minable(c,rb-1))startMine(c,rb-1);else startMine(c,rb);}
+function mineBelow(){const c=Math.floor((P.x+P.w/2)/T),r=Math.floor((P.y+P.h+1)/T);startMine(c,r);}
+function breakTile(c,r){
+  const type=grid[c][r],key=c+','+r;grid[c][r]=AIR;
+  const col=type===ORE?ORE_COL[ores.get(key)%ORE_COL.length]:TILE_COL[type];
+  for(let i=0;i<12;i++)parts.push({x:c*T+T/2,y:r*T+T/2,vx:(Math.random()-.5)*220,vy:-Math.random()*240,life:.7,col:i%3?col:'#2a2a2a'});
+  if(type===ORE){
+    const s=ores.get(key);ores.delete(key);collected.add(s);
+    floats.push({x:c*T+T/2,y:r*T,txt:'+'+SKILLS[s],col,life:1.6});
+    if(!firstOre){firstOre=true;showToast('ACHIEVEMENT GET!','First skill mined');}
+    if(collected.size===SKILLS.length)showToast('ACHIEVEMENT GET!','Full Stack Miner: all '+SKILLS.length+' skills');
+  }
+}
+function showToast(a,b){toast={a,b,life:4};}
+
+function step(dt){
+  let dir=(keys.right?1:0)-(keys.left?1:0);
+  if(dir)P.target=null;
+  else if(P.target!=null){const dx=P.target-(P.x+P.w/2);if(Math.abs(dx)>T*(mining?2.5:.2))dir=Math.sign(dx);else P.target=null;}
+  P.vx=dir*150;if(dir)P.face=dir;
+  if(keys.jump&&P.ground){P.vy=-430;P.ground=false;}
+  P.vy=Math.min(P.vy+1400*dt,700);
+  const nx=P.x+P.vx*dt;
+  if(hit(nx,P.y,P.w,P.h)){P.vx=0;if(P.ground&&!hit(nx,P.y-T-2,P.w,P.h)){P.vy=-400;P.ground=false;}}
+  else P.x=nx;
+  const ny=P.y+P.vy*dt;
+  if(hit(P.x,ny,P.w,P.h)){
+    if(P.vy>0){P.y=Math.floor((ny+P.h)/T)*T-P.h;P.ground=true;}else P.y=(Math.floor(ny/T)+1)*T;
+    P.vy=0;
+  }else{P.y=ny;P.ground=false;}
+  for(let k=0;k<ROWS&&hit(P.x,P.y,P.w,P.h);k++)P.y-=T;
+  if(P.y>H)spawn();
+  P.walk=dir&&P.ground?P.walk+dt*12:0;
+  if(mining){
+    const {c,r}=mining;
+    if(!minable(c,r)){mining=null;}
+    else{
+      const dx=Math.abs(c*T+T/2-(P.x+P.w/2)),dy=Math.abs(r*T+T/2-(P.y+P.h/2));
+      if(dx<=T*3&&dy<=T*4){P.face=c*T+T/2>P.x+P.w/2?1:-1;mining.t+=dt;if(mining.t>=mining.dur){breakTile(c,r);mining=null;}}
+    }
+  }
+  for(const p of parts){p.vy+=900*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;}
+  parts=parts.filter(p=>p.life>0);
+  for(const f of floats){f.y-=30*dt;f.life-=dt;}
+  floats=floats.filter(f=>f.life>0);
+  if(toast&&(toast.life-=dt)<=0)toast=null;
+}
+
+function drawPlayer(){
+  const x=Math.round(P.x),y=Math.round(P.y),sw=Math.sin(P.walk)*3,f=P.face;
+  ctx.fillStyle='#1e3a6a';ctx.fillRect(x+1,y+26+Math.max(0,sw),6,12-Math.max(0,sw));ctx.fillRect(x+7,y+26+Math.max(0,-sw),6,12-Math.max(0,-sw));
+  const swing=mining?Math.sin(performance.now()/60)*4:0;
+  ctx.fillStyle='#2d4a7a';ctx.fillRect(f>0?x-3:x+13,y+15-sw,4,10);
+  ctx.fillStyle='#3a5a8c';ctx.fillRect(x+1,y+14,12,12);
+  ctx.fillStyle='rgba(93,236,245,.55)';ctx.fillRect(x+3,y+16,8,7);
+  ctx.fillStyle='#3a5a8c';const ax=f>0?x+13:x-3;ctx.fillRect(ax,y+15+sw-(mining?4:0),4,10);
+  if(mining){const hx=f>0?ax+4:ax-8,hy=y+10+swing;ctx.fillStyle='#8b6239';ctx.fillRect(hx,hy,8,3);ctx.fillStyle='#5decf5';ctx.fillRect(f>0?hx+6:hx-2,hy-4,4,11);}
+  ctx.fillStyle='#c8a06a';ctx.fillRect(x,y+2,14,12);
+  ctx.fillStyle='#1a1a2e';ctx.fillRect(f>0?x+7:x+2,y+6,2,3);ctx.fillRect(f>0?x+11:x+6,y+6,2,3);
+  ctx.fillStyle='#7a4a2a';ctx.fillRect(f>0?x+8:x+3,y+11,4,1);
+  ctx.fillStyle='#5decf5';ctx.shadowColor='#5decf5';ctx.shadowBlur=8;ctx.fillRect(x-1,y,16,3);ctx.shadowBlur=0;
+}
+function draw(){
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  for(let c=0;c<COLS;c++)for(let r=0;r<ROWS;r++){
+    const t=grid[c][r];if(t===AIR)continue;
+    ctx.drawImage(t===ORE?ORE_TEX[ores.get(c+','+r)%ORE_COL.length]:TEX[t],c*T,r*T);
+  }
+  if(mining&&mining.t>0){
+    const k=Math.min(1,mining.t/mining.dur),x=mining.c*T,y=mining.r*T;
+    ctx.fillStyle='rgba(0,0,0,'+(.15+k*.35)+')';
+    const n=Math.ceil(k*6);for(let i=0;i<n;i++){ctx.fillRect(x+3+i*3,y+4+(i%2)*8,2,10);ctx.fillRect(x+2+i*2,y+14-(i%3)*3,8,2);}
+  }
+  if(hover&&minable(hover.c,hover.r)){ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=2;ctx.strokeRect(hover.c*T+1,hover.r*T+1,T-2,T-2);}
+  drawPlayer();
+  for(const p of parts){ctx.globalAlpha=Math.max(0,p.life/.7);ctx.fillStyle=p.col;ctx.fillRect(p.x,p.y,4,4);}
+  ctx.globalAlpha=1;
+  ctx.textBaseline='top';ctx.font='8px "Press Start 2P", monospace';
+  for(const f of floats){ctx.globalAlpha=Math.min(1,f.life);ctx.fillStyle=f.col;ctx.shadowColor=f.col;ctx.shadowBlur=8;ctx.textAlign='center';ctx.fillText(f.txt,f.x,f.y-14);}
+  ctx.globalAlpha=1;ctx.shadowBlur=0;ctx.textAlign='left';
+  ctx.fillStyle='rgba(5,8,16,.7)';ctx.fillRect(10,8,150,20);
+  ctx.fillStyle='#ffd700';ctx.fillText('SKILLS '+collected.size+'/'+SKILLS.length,18,14);
+  if(!active){
+    const hint=touch?'TAP TO WALK & MINE':'A/D MOVE  SPACE JUMP  CLICK TO MINE';
+    const w=ctx.measureText(hint).width+16,hx=W-w-10;
+    ctx.fillStyle='rgba(5,8,16,.7)';ctx.fillRect(hx,8,w,20);
+    ctx.fillStyle=(performance.now()/500|0)%2?'#5decf5':'#17dd62';ctx.fillText(hint,hx+8,14);
+  }
+  if(toast){
+    const w=Math.max(ctx.measureText(toast.b).width,ctx.measureText(toast.a).width)+24,tx=(W-w)/2,ty=34;
+    ctx.globalAlpha=Math.min(1,toast.life*2);
+    ctx.fillStyle='rgba(20,20,30,.92)';ctx.fillRect(tx,ty,w,40);ctx.strokeStyle='#ffd700';ctx.lineWidth=2;ctx.strokeRect(tx+1,ty+1,w-2,38);
+    ctx.fillStyle='#ffd700';ctx.fillText(toast.a,tx+12,ty+8);ctx.fillStyle='#fff';ctx.fillText(toast.b,tx+12,ty+24);
+    ctx.globalAlpha=1;
+  }
+}
+function loop(now){
+  let dt=Math.min(.25,(now-last)/1000||0);last=now;
+  if(visible&&W){while(dt>0){const s=Math.min(dt,1/60);step(s);dt-=s;}draw();}
+  requestAnimationFrame(loop);
+}
+
+function tileAt(e){const b=cv.getBoundingClientRect();return{x:e.clientX-b.left,c:Math.floor((e.clientX-b.left)/T),r:Math.floor((e.clientY-b.top)/T)};}
+cv.addEventListener('pointermove',e=>{const t=tileAt(e);hover={c:t.c,r:t.r};});
+cv.addEventListener('pointerleave',()=>{hover=null;});
+cv.addEventListener('pointerdown',e=>{
+  active=true;const t=tileAt(e);
+  if(minable(t.c,t.r))startMine(t.c,t.r);else{mining=null;P.target=t.x;}
+});
+const KEYMAP={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'jump',KeyW:'jump',Space:'jump'};
+addEventListener('keydown',e=>{
+  if(!visible||e.ctrlKey||e.metaKey||e.altKey||(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))return;
+  const k=KEYMAP[e.code];
+  if(k==='left'||k==='right')active=true;
+  if(!active)return;
+  if(k){keys[k]=true;e.preventDefault();}
+  else if(e.code==='KeyE')mineFront();
+  else if(e.code==='KeyS'||e.code==='ArrowDown'){mineBelow();e.preventDefault();}
+});
+addEventListener('keyup',e=>{const k=KEYMAP[e.code];if(k)keys[k]=false;});
+addEventListener('blur',()=>{keys.left=keys.right=keys.jump=false;});
+new IntersectionObserver(es=>{visible=es[0].isIntersecting&&es[0].intersectionRatio>.4;if(!visible)keys.left=keys.right=keys.jump=false;},{threshold:[0,.4,1]}).observe(cv);
+if('ResizeObserver' in window)new ResizeObserver(resize).observe(cv);else addEventListener('resize',resize);
+resize();requestAnimationFrame(loop);
+})();
+
+/* ===== 3D TILT PROJECT CARDS ===== */
+(function(){
+if(matchMedia('(hover:none)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+document.querySelectorAll('.bento-card').forEach(card=>{
+  const glare=document.createElement('div');glare.className='card-glare';card.appendChild(glare);
+  card.addEventListener('pointerenter',e=>burst(e.clientX,e.clientY,8));
+  card.addEventListener('pointermove',e=>{
+    const r=card.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+    card.classList.add('tilting');
+    card.style.transform=`perspective(900px) rotateX(${((.5-py)*10).toFixed(2)}deg) rotateY(${((px-.5)*12).toFixed(2)}deg) translateY(-6px)`;
+    card.style.setProperty('--gx',(px*100).toFixed(1)+'%');card.style.setProperty('--gy',(py*100).toFixed(1)+'%');
+  });
+  card.addEventListener('pointerleave',()=>{card.style.transform='';setTimeout(()=>card.classList.remove('tilting'),120);});
+});
+})();
 const secs=document.querySelectorAll('section[id]');const nls=document.querySelectorAll('.nav-links a');
 window.addEventListener('scroll',()=>{let cur='';secs.forEach(s=>{if(window.scrollY>=s.offsetTop-220)cur=s.id;});nls.forEach(a=>{const active=a.getAttribute('href')==='#'+cur;a.style.color=active?'var(--accent)':'';a.style.textShadow=active?'var(--glow-diamond)':'';});},{passive:true});
 </script>
