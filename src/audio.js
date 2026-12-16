@@ -1,37 +1,41 @@
 // All sounds are synthesised, so there are no audio files to load.
-let ctx, master, wind;
+let ctx, master, noise;
 let on = false;
+let travelled = 0;
 
 function init() {
   ctx = new AudioContext();
   master = ctx.createGain();
   master.connect(ctx.destination);
-  const buf = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate);
-  const d = buf.getChannelData(0);
-  let last = 0;
-  for (let i = 0; i < d.length; i++) d[i] = last = last * 0.98 + (Math.random() * 2 - 1) * 0.02;
-  const src = ctx.createBufferSource();
-  src.buffer = buf;
-  src.loop = true;
-  wind = ctx.createGain();
-  wind.gain.value = 0.25;
-  src.connect(wind).connect(master);
-  src.start();
+  noise = ctx.createBuffer(1, ctx.sampleRate * 0.09, ctx.sampleRate);
+  const d = noise.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3;
 }
 
-function tone(freq, dur, gain, delay = 0, endFreq = freq) {
-  if (!on) return;
+function tone(freq, dur, gain, delay = 0) {
   const t = ctx.currentTime + delay;
   const o = ctx.createOscillator();
   const g = ctx.createGain();
-  o.frequency.setValueAtTime(freq, t);
-  o.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
+  o.type = 'triangle';
+  o.frequency.value = freq;
   g.gain.setValueAtTime(0.0001, t);
   g.gain.exponentialRampToValueAtTime(gain, t + 0.015);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(g).connect(master);
   o.start(t);
   o.stop(t + dur + 0.05);
+}
+
+function knock(delay) {
+  const src = ctx.createBufferSource();
+  const f = ctx.createBiquadFilter();
+  const g = ctx.createGain();
+  src.buffer = noise;
+  f.type = 'lowpass';
+  f.frequency.value = 700;
+  g.gain.value = 0.35;
+  src.connect(f).connect(g).connect(master);
+  src.start(ctx.currentTime + delay);
 }
 
 export const audio = {
@@ -41,8 +45,14 @@ export const audio = {
     if (on) ctx.resume(); else ctx.suspend();
     return on;
   },
-  chime() { [1568, 2093, 2637].forEach((f, i) => tone(f, 2.2, 0.07, i * 0.16)); },
-  drop() { tone(620, 0.22, 0.12, 0, 240); tone(900, 0.16, 0.06, 0.12, 420); },
-  lantern() { tone(392, 1.6, 0.09); tone(588, 1.2, 0.04, 0.05); },
-  rustle() { if (!on) return; wind.gain.setTargetAtTime(1.6, ctx.currentTime, 0.05); wind.gain.setTargetAtTime(0.25, ctx.currentTime + 0.35, 0.4); },
+  chime() { if (on) [659, 831, 988, 1319].forEach((f, i) => tone(f, 0.9, 0.06, i * 0.17)); },
+  // one "ga-tan" for every stretch of track covered
+  clack(distance) {
+    if (!on) return;
+    travelled += distance;
+    if (travelled < 14) return;
+    travelled = 0;
+    knock(0);
+    knock(0.13);
+  },
 };
